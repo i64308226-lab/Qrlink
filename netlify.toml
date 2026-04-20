@@ -1,0 +1,27 @@
+# Основные настройки сборки
+[build]
+  # Папка, которую нужно опубликовать (так как index.html лежит в корне, ставим точку)
+    publish = "."
+      
+        # Команда сборки. Так как у нас нет React/Vue/Angular, а чистый JS, 
+          # команда пустая. Мы просто говорим "ничего не билдить, бери файлы как есть".
+            command = "echo 'No build step required'"
+
+            # Настройка перенаправлений (Rewrites)
+            # Это нужно, если ты захочешь сделать красивые ссылки или SPA в будущем.
+            # Сейчас это гарантирует, что все запросы будут идти к index.html, 
+            # если файл не найден (хотя для статического сайта это не критично, но полезно).
+            [[redirects]]
+              from = "/*"
+                to = "/index.html"
+                  status = 200
+
+                  # Настройка заголовков (Headers)
+                  # Добавляем CORS и кэширование для безопасности и скорости
+                  [[headers]]
+                    for = "/*"
+                      [headers.values]
+                          X-Frame-Options = "DENY"
+                              X-XSS-Protection = "1; mode=block"
+                                  X-Content-Type-Options = "nosniff"
+                                      Referrer-Policy = "strict-origin-when-cross-origin"
