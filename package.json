@@ -1,21 +1,13 @@
 {
-      "name": "qr-link-app",
-        "version": "1.0.0",
-          "description": "QR Code Generator with History and Auth using Firebase",
-            "main": "index.html",
-              "scripts": {
-                  "start": "npx http-server -p 3000 -o",
-                      "dev": "npx http-server -p 3000"
-                        },
-                          "keywords": [
-                              "qr",
-                                  "firebase",
-                                      "generator"
-                                        ],
-                                          "author": "Ilya",
-                                            "license": "ISC",
-                                              "devDependencies": {
-                                                  "http-server": "^14.1.1"
-                                                    }
-                                                    }
+    "name": "qr-link-app",
+      "version": "1.0.0",
+        "description": "QR Code Generator with Firebase",
+          "main": "index.html",
+            "scripts": {
+                "start": "echo 'No build step required'"
+                  },
+                    "keywords": [],
+                      "author": "Ilya",
+                        "license": "ISC"
+                        }
 }
